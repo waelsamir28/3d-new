@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة الدعم الفني ومطور البرنامج — مولد أكواد التفعيل | م / وائل الجمال</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+        background: radial-gradient(circle at top right, #1e1b4b, #07090e 55%);
+        color: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .card {
+        width: 100%;
+        max-width: 520px;
+        background: rgba(13, 17, 26, 0.96);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        border-radius: 22px;
+        padding: 28px;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(245, 158, 11, 0.15);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        color: #fbbf24;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        color: #fef3c7;
+      }
+      .sub {
+        margin: 0 0 22px;
+        font-size: 13px;
+        color: #94a3b8;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #e2e8f0;
+      }
+      input {
+        width: 100%;
+        padding: 13px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #05070c;
+        color: #fde047;
+        font-family: monospace;
+        font-size: 16px;
+        font-weight: 700;
+        text-align: center;
+        text-transform: uppercase;
+        outline: none;
+      }
+      input:focus {
+        border-color: #f59e0b;
+      }
+      .btn {
+        width: 100%;
+        margin-top: 14px;
+        padding: 13px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #f59e0b, #ea580c);
+        color: #07090e;
+        font-size: 15px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: filter 0.15s;
+      }
+      .btn:hover { filter: brightness(1.1); }
+      .result {
+        margin-top: 20px;
+        padding: 16px;
+        border-radius: 14px;
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        display: none;
+      }
+      .result.show { display: block; }
+      .key-box {
+        padding: 12px;
+        border-radius: 10px;
+        background: #030712;
+        border: 1px dashed #34d399;
+        font-family: monospace;
+        font-size: 18px;
+        font-weight: 900;
+        color: #34d399;
+        text-align: center;
+        margin: 10px 0;
+        user-select: all;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .btn-sec {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.08);
+        color: #f8fafc;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+      }
+      .btn-sec:hover { background: rgba(255, 255, 255, 0.16); }
+      .footer {
+        margin-top: 22px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 11px;
+        color: #64748b;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="badge">🔐 أداة خاصة بالمطور والدعم الفني فقط</div>
+      <h1>مولد أكواد التفعيل — Design 3D Studio</h1>
+      <p class="sub">
+        تطوير وبرمجة م / وائل الجمال (WAEL ALGAMMAL) • هاتف/واتساب: 01222355769
+      </p>
+
+      <label for="deviceInput">الصق كود الجهاز المُرسل من العميل:</label>
+      <input
+        id="deviceInput"
+        type="text"
+        placeholder="ALG-XXXX-XXXX-XXXX"
+        autocomplete="off"
+      />
+
+      <button class="btn" onclick="generateLicense()">توليد كود التفعيل الآن</button>
+
+      <div id="resultBox" class="result">
+        <div style="font-size: 12px; color: #a7f3d0; font-weight: 700;">
+          تم توليد كود التفعيل الصالح لهذا الجهاز:
+        </div>
+        <div id="generatedKey" class="key-box"></div>
+        <div class="actions">
+          <button class="btn-sec" onclick="copyKey()">📋 نسخ كود التفعيل</button>
+          <button class="btn-sec" onclick="copyFullMsg()">💬 نسخ رسالة التهنئة للعميل</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        هذه الصفحة مستقلة تماماً عن نسخة المستخدم ولا تندمج في ملفات العميل.<br />
+        جميع الحقوق محفوظة | 2026 -2027 • م / وائل الجمال
+      </div>
+    </div>
+
+    <script>
+      function computeExpectedActivationKey(deviceCode) {
+        const clean = deviceCode.trim().toUpperCase();
+        const secretSalt = 'WAEL-ALGAMMAL-3D-STUDIO-2026-2027-KEYGEN';
+        const combined = clean + '::' + secretSalt;
+
+        let h1 = 0x811c9dc5;
+        let h2 = 0x9e3779b9;
+        for (let i = 0; i < combined.length; i++) {
+          const ch = combined.charCodeAt(i);
+          h1 ^= ch;
+          h1 = Math.imul(h1, 0x01000193) >>> 0;
+          h2 = (Math.imul(h2 ^ ch, 0x85ebca6b) + i * 131) >>> 0;
+        }
+
+        const part1 = (h1 >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 5);
+        const part2 = (h2 >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 5);
+        const check = ((h1 ^ h2) >>> 0).toString(36).toUpperCase().padStart(4, '0').slice(0, 4);
+
+        return 'WAEL-' + part1 + '-' + part2 + '-' + check;
+      }
+
+      let lastKey = '';
+      function generateLicense() {
+        const raw = document.getElementById('deviceInput').value.trim();
+        if (!raw) {
+          alert('من فضلك أدخل كود الجهاز الخاص بالعميل أولاً.');
+          return;
+        }
+        lastKey = computeExpectedActivationKey(raw);
+        document.getElementById('generatedKey').textContent = lastKey;
+        document.getElementById('resultBox').classList.add('show');
+      }
+
+      function copyKey() {
+        if (!lastKey) return;
+        navigator.clipboard.writeText(lastKey);
+        alert('تم نسخ كود التفعيل: ' + lastKey);
+      }
+
+      function copyFullMsg() {
+        if (!lastKey) return;
+        const msg =
+          'تهانينا! 🎉 إليك كود التفعيل الرسمي الخاص بك لبرنامج Design 3D Studio:\n' +
+          lastKey +
+          '\n\nمع تحيات مطور ومبرمج البرنامج: م / وائل الجمال (01222355769)';
+        navigator.clipboard.writeText(msg);
+        alert('تم نسخ رسالة التهنئة وكود التفعيل لإرسالها للعميل!');
+      }
+    </script>
+  </body>
+</html>
