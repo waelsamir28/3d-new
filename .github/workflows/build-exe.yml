@@ -28,4 +28,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: 3D-App-Windows-EXE
-          path: dist-electron/*.exe
+          path: |
+            dist/*.exe
+            dist-electron/*.exe
