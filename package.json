@@ -38,9 +38,11 @@
     "productName": "3D Studio App",
     "files": [
       "dist/**/*",
-      "electron-main.cjs"
+      "electron-main.cjs",
+      "icon.ico"
     ],
     "win": {
+      "icon": "icon.ico",
       "target": [
         {
           "target": "portable",
